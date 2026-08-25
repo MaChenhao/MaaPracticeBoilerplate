@@ -108,6 +108,12 @@ def install_resource():
         install_path / "resource",
         dirs_exist_ok=True,
     )
+    if (working_dir / "assets" / "config").exists():
+        shutil.copytree(
+            working_dir / "assets" / "config",
+            install_path / "config",
+            dirs_exist_ok=True,
+        )
     shutil.copy2(
         working_dir / "assets" / "interface.json",
         install_path,

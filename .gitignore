@@ -451,6 +451,18 @@ install
 # Tools
 tools/ImageCropper/**/*.png
 
-config
-debug
+# Runtime & dynamic paths
+/config
+/debug
+/tools/deps
 assets/agent
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
