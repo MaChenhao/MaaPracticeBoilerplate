@@ -454,8 +454,8 @@ tools/ImageCropper/**/*.png
 # Runtime & dynamic paths
 /config
 /debug
-/tools/deps
 assets/agent
+maafw.log
 
 # OS generated files
 .DS_Store

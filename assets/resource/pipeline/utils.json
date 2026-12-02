@@ -6,22 +6,23 @@
         "next": []
     },
     "StopTask": {
-        "next": "UserActionMsgBox"
-    },
-    "UserActionMsgBoxError": {
-        "next": [
-            "UserActionMsgBox"
-        ]
-    },
-    "UserActionMsgBox": {
-        "action": "Custom",
-        "custom_action": "msgbox",
-        "next": [
-            "StopTaskAction"
-        ]
-    },
-    "StopTaskAction": {
         "action": "StopTask"
+    },
+    "TaskFailed": {
+        "timeout": 1,
+        "next": [
+            "TaskFailedNeverMatch"
+        ]
+    },
+    "TaskFailedNeverMatch": {
+        "recognition": "OCR",
+        "roi": [
+            0,
+            0,
+            1,
+            1
+        ],
+        "expected": "^NEVER_MATCH$"
     },
     "end": {}
 }
