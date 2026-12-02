@@ -1,7 +1,10 @@
+import json
+import random
+import time
+
 from maa.agent.agent_server import AgentServer
-from maa.custom_action import CustomAction
 from maa.context import Context
-import json, time, random
+from maa.custom_action import CustomAction
 
 
 def ClickBox(context: Context, box: list | tuple):

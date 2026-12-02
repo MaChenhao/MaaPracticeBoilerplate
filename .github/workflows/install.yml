@@ -12,7 +12,7 @@ on:
 
 jobs:
   meta:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,7 +53,7 @@ jobs:
 
   install:
     needs: meta
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         os: [win, macos, linux, android]
@@ -130,7 +130,7 @@ jobs:
   changelog:
     name: Generate changelog
     needs: meta
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       release_body: ${{ steps.git-cliff.outputs.content }}
     steps:
@@ -156,7 +156,7 @@ jobs:
   release:
     if: ${{ needs.meta.outputs.is_release == 'true' }}
     needs: [meta, install, changelog]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v4
         with:
