@@ -272,7 +272,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 ocr_url=args.ocr_url,
                 project_root=root,
             )
-        except (OSError, ValueError, urllib.error.URLError) as exc:
+        except (OSError, ValueError, urllib.error.URLError, zipfile.BadZipFile) as exc:
             print(f"Error configuring OCR model: {exc}", file=sys.stderr)
             print(
                 "You can pass --ocr-dir <path>, set MAA_OCR_DIR, or manually extract "

@@ -170,6 +170,20 @@ class TestConfigure(unittest.TestCase):
                 self.cfg.configure_ocr_model(project_root=proj, env={}, downloader=fake_dl)
             self.assertFalse((base / "escaped.txt").exists())
 
+    def test_main_returns_1_on_corrupted_ocr_zip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            proj = _make_workspace(base)
+
+            def bad_download(url, dest):
+                dest.write_bytes(b"<html>502 Bad Gateway</html>")
+
+            with mock.patch.object(self.cfg, "_download_file", side_effect=bad_download):
+                rc = self.cfg.main(["--project-root", str(proj)])
+
+            self.assertEqual(rc, 1)
+            self.assertFalse((proj / "assets" / "resource" / "model" / "ocr" / "det.onnx").exists())
+
     def test_ocr_falls_back_when_parent_cache_not_writable(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
